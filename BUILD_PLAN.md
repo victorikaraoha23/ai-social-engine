@@ -95,7 +95,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 7 — Telegram approval
 
-- [x] Build `/pending` review plus `/approve <variant-id>` and `/reject <variant-id>` commands in the existing active Telegram control workflow `fXQpNj8h1QsALGoK`.
+- [x] Build `/pending` review plus `/approve <variant-id>` and `/reject <variant-id>` commands in the existing active Telegram control workflow `fXQpNj8h1QsALGoK`. The review package now includes the draft, idea context, official source links and optional image URL.
 - [x] Support approve/reject independently for each LinkedIn/X variant; approval creates a unique publish job, while rejection never creates one.
 - [ ] Add revision requests, pause/resume and approval expiry.
 - [x] Restrict the Telegram trigger to the owner's verified chat/user and repeat the authorization check in the command parser.
@@ -111,7 +111,8 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Use the variant UUID as Zernio's `Idempotency-Key`, with bounded retries to prevent duplicate posts after ambiguous failures.
 - [x] Keep X jobs in `awaiting_funding` while X publishing is disabled; the worker can release them after the owner enables X in platform settings.
 - [x] Confirm Zernio's documented idempotency and insufficient-balance behaviour. Do not send X requests while the funding hold remains.
-- [x] Run a safe no-op test (execution 796): zero approved variants, queued jobs and funding-held jobs; no POST /posts was made.
+- [x] Run safe no-op tests (executions 796/797): zero approved variants, queued jobs and funding-held jobs; no POST /posts was made.
+- [x] Add stale-job recovery: publishing jobs stuck for 15 minutes are safely requeued only within a 23-hour idempotency safety window; later jobs require manual provider reconciliation.
 - [ ] Complete the first real LinkedIn publish only after the owner approves a draft and explicitly authorizes launch; verify X account health/billing before enabling X.
 
 **Acceptance:** approved posts publish once, and failures are clearly reported without blocking the other platform.
@@ -139,8 +140,8 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - WF-04 GitHub verification completed two batches. Cua, DocKit and Pi Agent Desktop are verified/recommended candidates; finance/trading was rejected. Hermes remains retry-required because NVIDIA returned an empty structured response.
 - WF-05 editorial execution 795 successfully stored a Cua idea and separate LinkedIn/X drafts in Supabase. Both variants are pending owner approval; no post has been published.
 - WF-06 Cloudflare FLUX.1 Schnell image generation and Zernio media upload passed smoke test 784. WF-05 now calls WF-06 only when its editorial image decision is true; the tested Cua draft did not need an image.
-- Telegram control `fXQpNj8h1QsALGoK` is active and owner-restricted. `/pending`, `/approve <variant-id>` and `/reject <variant-id>` are implemented. Owner-side command testing remains outstanding.
-- WF-08 publisher `pAMUbTt6muIrQm9x` is built but inactive. It creates missing jobs, checks platform settings and Zernio accounts, uses the variant UUID for idempotency, persists outcomes, and holds X jobs until funding is enabled. Safe no-op execution 796 passed; no publish request was sent.
+- Telegram control `fXQpNj8h1QsALGoK` is active and owner-restricted. `/pending`, `/approve <variant-id>` and `/reject <variant-id>` are implemented; the pending review now includes source links and optional media. Owner-side command testing remains outstanding.
+- WF-08 publisher `pAMUbTt6muIrQm9x` is built but inactive. It creates missing jobs, checks platform settings and Zernio accounts, uses the variant UUID for idempotency, persists outcomes, recovers stale jobs safely and holds X jobs until funding is enabled. Safe no-op executions 796/797 passed; no publish request was sent.
 - Discovery, editorial, image and publishing workflows remain inactive until the complete pipeline is owner-tested. The Telegram control workflow is the only active AI Social Engine workflow.
 - Remaining major work: Telegram revision/pause/expiry, media freshness checks, first owner-approved LinkedIn publish, X account/billing recheck after funding, analytics and production hardening.
 
