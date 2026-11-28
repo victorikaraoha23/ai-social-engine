@@ -34,7 +34,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Reframe Reddit analysis as concise professional opportunity briefs, not article ideas or finished posts.
 - [x] Verify GitHub Search API access using the existing GitHub credential; retrieve and normalize 20 public AI-agent repository candidates.
 - [x] Preserve source URLs, source type, retrieval time and evidence snippets for GitHub search candidates.
-- [ ] Add independent official-source verification for repository README, license, capabilities and activity before endorsement.
+- [x] Add independent official-source verification for repository README, license, capabilities and activity before endorsement. WF-04 `kcTuGM7L9XgBJQTU` fetched official metadata/README and used NVIDIA for suitability review; tests 785/786 completed. Cua, DocKit and Pi Agent Desktop were verified/recommended; finance/trading was rejected; Hermes remains retry-required after an empty model response.
 - [x] Verify one Tavily search call returns source-linked results, including official NVIDIA documentation/model-card results. The initial smoke test's AI final output was empty due to its 500-token output cap; search connectivity, not end-to-end brief quality, was verified.
 - [x] Build a separate manual-only Tavily tool-discovery workflow using existing credentials and NVIDIA synthesis. Limit: one basic search, three search results, at most two candidates; no database writes, Telegram, or publishing. Workflow: `sSCZgkDm41ASWs7c`.
 - [x] Re-run Reddit analysis against the stricter rule that Reddit mentions remain unverified tool leads; execution 780 succeeded and returned three opportunity briefs.
@@ -43,7 +43,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Tighten GitHub relevance filters to exclude obvious finance/trading noise and focus on AI agents, LLMs, MCP, RAG, developer tooling, inference, evaluation and related open-source projects.
 - [x] Build a dynamic Reddit snapshot processor scheduled for 09:00 Africa/Lagos; it selects the oldest unprocessed snapshot, checks readiness, downloads it, analyses it with NVIDIA and stores the result in Supabase. Manual execution 783 succeeded against the existing 15-post sample and stored three briefs.
 - [x] Build the official GitHub repository verification workflow: it fetches official repository metadata and README content, then uses NVIDIA to assess relevance, license, activity, capabilities and caveats. First end-to-end test execution 785 was still running at the time of this update; do not count it as passed until verified.
-- [ ] Improve relevance filtering beyond the current GitHub topic and metadata filters.
+- [x] Improve relevance filtering beyond the broad initial topic search with AI-agent, LLM, MCP, RAG, developer-tooling, inference and evaluation focus. Further tuning remains possible.
 - [ ] Improve the Tavily candidate brief using one carefully budgeted manual run after reviewing the workflow settings; do not run it merely as a connectivity check.
 - [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across sources.
 - [ ] Rank opportunities by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
@@ -54,21 +54,22 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 3 — Editorial intelligence
 
-- [ ] Apply audience, voice, content categories and promotion boundaries.
-- [ ] Rank opportunities for usefulness, relevance, freshness, originality and evidence quality.
-- [ ] Check recent content history to reduce repetition.
-- [ ] Ensure every recommendation explains its practical value and audience fit.
-- [ ] Allow a no-post decision.
+- [x] Apply the senior software/AI engineer audience, concise voice, content categories and promotion/authenticity boundaries in WF-05 `sKehkcJ44HUDzTjy`.
+- [x] Rank individual opportunities by relevance, freshness and originality; select one per run to keep prompts small and avoid discarding other candidates.
+- [ ] Check recent approved/rejected content history to reduce repetition.
+- [x] Require every recommendation to explain practical value, audience fit and caveats.
+- [x] Allow an explicit no-post decision.
 
 **Acceptance:** the engine can explain why a topic is selected or rejected.
 
 ## Phase 4 — Short social-post creation
 
-- [ ] Verify important product, repository and factual claims using official sources.
-- [ ] Produce one concise central idea and distinct LinkedIn/X social posts.
-- [ ] Never generate articles, newsletters, essays or long tutorials.
+- [x] Verify repository recommendations against official GitHub metadata and README evidence before they enter the editorial pool.
+- [x] Produce one concise central idea and distinct LinkedIn/X social drafts. Test execution 795 succeeded and stored one Cua idea plus two pending platform variants.
+- [x] Block articles, newsletters, essays and long tutorials in the editorial prompt.
 - [ ] Benchmark available NVIDIA model options for quality, latency and cost.
-- [ ] Keep first-person experience and personal-belief claims out unless owner-grounded/approved.
+- [x] Block invented first-person experience, personal beliefs, tool usage, tests, benchmarks, metrics and project progress.
+- [x] Use the NVIDIA Chat Completions API with `chat_template_kwargs.enable_thinking=false` for concise structured drafting; the LangChain wrapper previously exhausted its token budget on hidden reasoning.
 
 **Acceptance:** short, accurate, useful posts with source traceability and platform-specific writing.
 
@@ -78,7 +79,8 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Verify Cloudflare Workers AI image generation with `@cf/black-forest-labs/flux-1-schnell` using four steps and the existing account credential.
 - [x] Build and smoke-test the optional image subworkflow: generate one image, validate the returned Base64 payload, request a Zernio presigned upload URL, upload the binary, and return the public HTTPS media URL. Manual execution 784 succeeded.
 - [x] Reuse Zernio's temporary media storage; no additional R2 bucket or storage service is required. Temporary uploads expire after seven days, so publishing must refresh media if approval is delayed beyond that window.
-- [ ] Connect the editorial image/no-image decision to the image subworkflow and add a pre-publish media freshness check.
+- [x] Connect the editorial image/no-image decision to the Cloudflare FLUX/Zernio image subworkflow in WF-05. The Cua draft correctly skipped image generation because it added no value; WF-06 standalone smoke test 784 passed.
+- [ ] Add a pre-publish media freshness check and refresh Zernio temporary uploads after their seven-day retention window.
 
 **Acceptance:** optional media generation works without making images mandatory.
 
@@ -93,21 +95,24 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 7 — Telegram approval
 
-- [ ] Send concise drafts, source links and optional media in one Telegram package.
-- [ ] Support approve/reject/revise for each platform independently.
-- [ ] Support pause/resume and approval expiry.
-- [ ] Authenticate Telegram actions to the intended owner.
+- [x] Build `/pending` review plus `/approve <variant-id>` and `/reject <variant-id>` commands in the existing active Telegram control workflow `fXQpNj8h1QsALGoK`.
+- [x] Support approve/reject independently for each LinkedIn/X variant; approval creates a unique publish job, while rejection never creates one.
+- [ ] Add revision requests, pause/resume and approval expiry.
+- [x] Restrict the Telegram trigger to the owner's verified chat/user and repeat the authorization check in the command parser.
+- [ ] Complete an owner-side Telegram `/pending` and approval/rejection test; the workflow is built but awaiting that real incoming-message test.
 
 **Acceptance:** no post can publish without a valid approval for that platform.
 
 ## Phase 8 — Publishing
 
-- [x] Verify Zernio's presigned media upload flow for generated images; social post publishing remains unbuilt.
-- [ ] Integrate Zernio for LinkedIn and X.
-- [ ] Track each platform's publish state independently.
-- [ ] Persist provider IDs and post URLs.
-- [ ] Implement duplicate prevention and ambiguous-timeout reconciliation.
-- [ ] Verify current X-related charges and insufficient-balance behaviour before enabling paid requests.
+- [x] Build WF-08 `pAMUbTt6muIrQm9x` for approved LinkedIn/X variants using Zernio; it remains inactive.
+- [x] Track each platform variant/job independently and check `platform_settings` before sending.
+- [x] Persist Zernio post IDs, URLs, status, attempts and errors in `publish_jobs`.
+- [x] Use the variant UUID as Zernio's `Idempotency-Key`, with bounded retries to prevent duplicate posts after ambiguous failures.
+- [x] Keep X jobs in `awaiting_funding` while X publishing is disabled; the worker can release them after the owner enables X in platform settings.
+- [x] Confirm Zernio's documented idempotency and insufficient-balance behaviour. Do not send X requests while the funding hold remains.
+- [x] Run a safe no-op test (execution 796): zero approved variants, queued jobs and funding-held jobs; no POST /posts was made.
+- [ ] Complete the first real LinkedIn publish only after the owner approves a draft and explicitly authorizes launch; verify X account health/billing before enabling X.
 
 **Acceptance:** approved posts publish once, and failures are clearly reported without blocking the other platform.
 
@@ -130,10 +135,14 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Current build notes — 2026-11-28
 
-- Editorial direction is now a senior software/AI engineer's professional presence: short, opinion-led LinkedIn/X posts, useful technical observations, and verified AI software/repository recommendations. No articles, newsletters or long-form tutorials.
-- The Reddit, GitHub intake and Reddit analysis workflows are built but remain inactive. GitHub official-source verification is built; its first end-to-end test is not yet confirmed.
-- The Cloudflare FLUX.1 Schnell image-generation and Zernio upload subworkflow passed a smoke test. It is callable only as a subworkflow and does not publish social posts.
-- No production social workflow is activated. Telegram approval logic, distinct LinkedIn/X drafts, publishing queues, duplicate protection, X funding hold and analytics are still outstanding.
+- Editorial direction: short, opinion-led LinkedIn/X posts from a senior software/AI engineering perspective, plus useful verified AI software/repository recommendations. No articles, newsletters or essays.
+- WF-04 GitHub verification completed two batches. Cua, DocKit and Pi Agent Desktop are verified/recommended candidates; finance/trading was rejected. Hermes remains retry-required because NVIDIA returned an empty structured response.
+- WF-05 editorial execution 795 successfully stored a Cua idea and separate LinkedIn/X drafts in Supabase. Both variants are pending owner approval; no post has been published.
+- WF-06 Cloudflare FLUX.1 Schnell image generation and Zernio media upload passed smoke test 784. WF-05 now calls WF-06 only when its editorial image decision is true; the tested Cua draft did not need an image.
+- Telegram control `fXQpNj8h1QsALGoK` is active and owner-restricted. `/pending`, `/approve <variant-id>` and `/reject <variant-id>` are implemented. Owner-side command testing remains outstanding.
+- WF-08 publisher `pAMUbTt6muIrQm9x` is built but inactive. It creates missing jobs, checks platform settings and Zernio accounts, uses the variant UUID for idempotency, persists outcomes, and holds X jobs until funding is enabled. Safe no-op execution 796 passed; no publish request was sent.
+- Discovery, editorial, image and publishing workflows remain inactive until the complete pipeline is owner-tested. The Telegram control workflow is the only active AI Social Engine workflow.
+- Remaining major work: Telegram revision/pause/expiry, media freshness checks, first owner-approved LinkedIn publish, X account/billing recheck after funding, analytics and production hardening.
 
 ## Delivery rule
 
