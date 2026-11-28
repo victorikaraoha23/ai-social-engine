@@ -35,13 +35,15 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Verify GitHub Search API access using the existing GitHub credential; retrieve and normalize 20 public AI-agent repository candidates.
 - [x] Preserve source URLs, source type, retrieval time and evidence snippets for GitHub search candidates.
 - [ ] Add independent official-source verification for repository README, license, capabilities and activity before endorsement.
-- [ ] Add discovery lanes for AI/software tools and products using existing research access.
-- [ ] Re-run Reddit analysis against the stricter rule that Reddit mentions remain unverified tool leads.
+- [x] Verify one Tavily search call returns source-linked results, including official NVIDIA documentation/model-card results. The initial smoke test's AI final output was empty due to its 500-token output cap; search connectivity, not end-to-end brief quality, was verified.
+- [x] Build a separate manual-only Tavily tool-discovery workflow using existing credentials and NVIDIA synthesis. Limit: one basic search, three search results, at most two candidates; no database writes, Telegram, or publishing. Workflow: `sSCZgkDm41ASWs7c`.
+- [x] Re-run Reddit analysis against the stricter rule that Reddit mentions remain unverified tool leads; execution 780 succeeded and returned three opportunity briefs.
 - [ ] Improve relevance filtering beyond a broad GitHub topic search.
+- [ ] Improve the Tavily candidate brief using one carefully budgeted manual run after reviewing the workflow settings; do not run it merely as a connectivity check.
 - [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across sources.
 - [ ] Rank opportunities by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
 
-**Opportunity brief format:** signal; why engineers/builders may care; value type (engineering opinion, tool recommendation, repository discovery, technical observation); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. The proposed viewpoint is not represented as the owner's personal belief. Reddit mentions and GitHub search results remain unverified leads until checked against primary sources.
+**Opportunity brief format:** signal; why engineers/builders may care; value type (engineering opinion, technical observation, SaaS-building insight, or unverified tool lead); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. Verified tool/repository recommendations are created only after a separate primary-source verification step. The proposed viewpoint is not represented as the owner's personal belief. Reddit mentions and GitHub search results remain unverified leads until checked against primary sources.
 
 **Acceptance:** a small, traceable pool of useful briefs—including verified tool/repository discoveries where supported—not article titles or finished posts. Empty pool is acceptable when nothing meets the quality bar.
 
