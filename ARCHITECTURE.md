@@ -10,19 +10,21 @@ A small, dependable daily editorial workflow for personal LinkedIn and X. n8n is
 |---|---|
 | Existing self-hosted n8n | Scheduling, workflow orchestration, API calls, approvals, publishing, retries and alerts |
 | Supabase PostgreSQL | Persistent source of truth for configuration, ideas, drafts, approvals and publishing state |
-| Claude (configured access) | Primary editorial reasoning and writing candidate; verify API access and cost before selection |
-| Cloudflare Workers AI | Reuse where a verified available model is useful, including optional image generation |
+| NVIDIA API / NVIDIA models | Primary AI engine for editorial reasoning, research synthesis, topic selection and content writing |
+| Cloudflare Workers AI | Existing configured secondary capability where useful; optional image generation after model availability and cost are verified |
 | Bright Data + existing fetch service | Research discovery and page extraction; identify the exact configured service and capabilities |
 | GitHub API | Read-only inspection of selected project repositories for meaningful milestones |
 | Telegram Bot API | Draft previews, per-platform approval, revision, pause/resume and operational alerts |
 | Zernio | Publishing integration for personal LinkedIn and X |
 | Cloudflare R2 | Optional media storage only if a real requirement is demonstrated |
 
+NVIDIA is the chosen primary AI provider. Do not introduce Claude into this project. Verify the exact NVIDIA model(s), API access, rate limits, context limits and pricing before implementation. Keep the model configurable so it can be changed without redesigning workflows.
+
 ## Daily flow
 
 1. n8n starts on the configured schedule (Africa/Lagos time).
 2. Collect candidate topics from credible technology sources, community discussions and meaningful project activity.
-3. Editorial reasoning selects a useful topic or returns a deliberate no-post result.
+3. NVIDIA-powered editorial reasoning selects a useful topic or returns a deliberate no-post result.
 4. Research and verify factual claims against reliable sources.
 5. Produce one central idea and platform-specific LinkedIn and X drafts.
 6. Generate an image only when it adds meaningful value and a suitable configured model is verified.
