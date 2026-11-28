@@ -10,7 +10,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Verify Supabase project availability and access.
 - [x] Verify Telegram bot connectivity.
 - [x] Verify Zernio account lookup for personal LinkedIn/X connections.
-- [ ] Verify Cloudflare Workers AI model availability for optional media.
+- [x] Verify Cloudflare Workers AI image generation using the existing FLUX.1 Schnell endpoint and credential.
 - [ ] Confirm X publishing readiness/reconnection and current billing behaviour before first X publish.
 - [ ] Confirm which GitHub repositories are the owner's projects versus external/forked repositories.
 
@@ -38,7 +38,12 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Verify one Tavily search call returns source-linked results, including official NVIDIA documentation/model-card results. The initial smoke test's AI final output was empty due to its 500-token output cap; search connectivity, not end-to-end brief quality, was verified.
 - [x] Build a separate manual-only Tavily tool-discovery workflow using existing credentials and NVIDIA synthesis. Limit: one basic search, three search results, at most two candidates; no database writes, Telegram, or publishing. Workflow: `sSCZgkDm41ASWs7c`.
 - [x] Re-run Reddit analysis against the stricter rule that Reddit mentions remain unverified tool leads; execution 780 succeeded and returned three opportunity briefs.
-- [ ] Improve relevance filtering beyond a broad GitHub topic search.
+- [x] Convert Reddit intake into a daily 08:00 Africa/Lagos collection workflow with Supabase snapshot-event logging; workflow remains inactive pending full-pipeline launch.
+- [x] Convert GitHub discovery into a daily 08:20 Africa/Lagos intake workflow with Supabase batch logging; manual execution 782 succeeded and stored 20 candidates.
+- [x] Tighten GitHub relevance filters to exclude obvious finance/trading noise and focus on AI agents, LLMs, MCP, RAG, developer tooling, inference, evaluation and related open-source projects.
+- [x] Build a dynamic Reddit snapshot processor scheduled for 09:00 Africa/Lagos; it selects the oldest unprocessed snapshot, checks readiness, downloads it, analyses it with NVIDIA and stores the result in Supabase. Manual execution 783 succeeded against the existing 15-post sample and stored three briefs.
+- [x] Build the official GitHub repository verification workflow: it fetches official repository metadata and README content, then uses NVIDIA to assess relevance, license, activity, capabilities and caveats. First end-to-end test execution 785 was still running at the time of this update; do not count it as passed until verified.
+- [ ] Improve relevance filtering beyond the current GitHub topic and metadata filters.
 - [ ] Improve the Tavily candidate brief using one carefully budgeted manual run after reviewing the workflow settings; do not run it merely as a connectivity check.
 - [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across sources.
 - [ ] Rank opportunities by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
@@ -69,10 +74,11 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 5 — Optional media
 
-- [ ] Decide whether an image adds value for each post.
-- [ ] Verify available Cloudflare Workers AI image models and their limits/costs.
-- [ ] Generate and validate media only when appropriate.
-- [ ] Add R2 only if storage is genuinely needed.
+- [ ] Decide whether an image adds value for each post in the editorial workflow; images remain optional, never a daily quota.
+- [x] Verify Cloudflare Workers AI image generation with `@cf/black-forest-labs/flux-1-schnell` using four steps and the existing account credential.
+- [x] Build and smoke-test the optional image subworkflow: generate one image, validate the returned Base64 payload, request a Zernio presigned upload URL, upload the binary, and return the public HTTPS media URL. Manual execution 784 succeeded.
+- [x] Reuse Zernio's temporary media storage; no additional R2 bucket or storage service is required. Temporary uploads expire after seven days, so publishing must refresh media if approval is delayed beyond that window.
+- [ ] Connect the editorial image/no-image decision to the image subworkflow and add a pre-publish media freshness check.
 
 **Acceptance:** optional media generation works without making images mandatory.
 
@@ -96,6 +102,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 8 — Publishing
 
+- [x] Verify Zernio's presigned media upload flow for generated images; social post publishing remains unbuilt.
 - [ ] Integrate Zernio for LinkedIn and X.
 - [ ] Track each platform's publish state independently.
 - [ ] Persist provider IDs and post URLs.
@@ -120,6 +127,13 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [ ] Consider limited auto-publishing only after explicit owner authorization.
 
 **Acceptance:** documented recovery procedures and proven safe operation.
+
+## Current build notes — 2026-11-28
+
+- Editorial direction is now a senior software/AI engineer's professional presence: short, opinion-led LinkedIn/X posts, useful technical observations, and verified AI software/repository recommendations. No articles, newsletters or long-form tutorials.
+- The Reddit, GitHub intake and Reddit analysis workflows are built but remain inactive. GitHub official-source verification is built; its first end-to-end test is not yet confirmed.
+- The Cloudflare FLUX.1 Schnell image-generation and Zernio upload subworkflow passed a smoke test. It is callable only as a subworkflow and does not publish social posts.
+- No production social workflow is activated. Telegram approval logic, distinct LinkedIn/X drafts, publishing queues, duplicate protection, X funding hold and analytics are still outstanding.
 
 ## Delivery rule
 
