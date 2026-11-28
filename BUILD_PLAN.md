@@ -31,16 +31,19 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Connect Bright Data Reddit Posts dataset and retrieve a 15-post sample.
 - [x] Confirm the sample snapshot is ready and downloadable.
 - [x] Confirm NVIDIA can analyse the compact Reddit sample.
-- [ ] Change discovery output from generic content/article ideas to concise professional **opportunity briefs**.
-- [ ] Add discovery lanes for AI/software tools and public GitHub repositories using existing configured research access.
-- [ ] Preserve source URLs, source type, retrieval time and evidence snippets.
-- [ ] Filter spam, self-promotion, duplicates, stale topics and weak signals.
-- [ ] Distinguish verified facts from community claims and proposed opinions.
-- [ ] Rank by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
+- [x] Reframe Reddit analysis as concise professional opportunity briefs, not article ideas or finished posts.
+- [x] Verify GitHub Search API access using the existing GitHub credential; retrieve and normalize 20 public AI-agent repository candidates.
+- [x] Preserve source URLs, source type, retrieval time and evidence snippets for GitHub search candidates.
+- [ ] Add independent official-source verification for repository README, license, capabilities and activity before endorsement.
+- [ ] Add discovery lanes for AI/software tools and products using existing research access.
+- [ ] Re-run Reddit analysis against the stricter rule that Reddit mentions remain unverified tool leads.
+- [ ] Improve relevance filtering beyond a broad GitHub topic search.
+- [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across sources.
+- [ ] Rank opportunities by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
 
-**Opportunity brief format:** signal; why engineers/builders may care; value type (opinion, tool recommendation, repository discovery, technical observation); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. The proposed viewpoint is not represented as the owner's personal belief.
+**Opportunity brief format:** signal; why engineers/builders may care; value type (engineering opinion, tool recommendation, repository discovery, technical observation); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. The proposed viewpoint is not represented as the owner's personal belief. Reddit mentions and GitHub search results remain unverified leads until checked against primary sources.
 
-**Acceptance:** a small, traceable pool of useful briefs—including tool/repository discoveries where supported—not article titles or finished posts. Empty pool is acceptable when nothing meets the quality bar.
+**Acceptance:** a small, traceable pool of useful briefs—including verified tool/repository discoveries where supported—not article titles or finished posts. Empty pool is acceptable when nothing meets the quality bar.
 
 ## Phase 3 — Editorial intelligence
 
@@ -50,7 +53,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [ ] Ensure every recommendation explains its practical value and audience fit.
 - [ ] Allow a no-post decision.
 
-**Acceptance:** the engine can explain why a brief is selected or rejected.
+**Acceptance:** the engine can explain why a topic is selected or rejected.
 
 ## Phase 4 — Short social-post creation
 
