@@ -4,54 +4,63 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 0 — Infrastructure and account verification
 
-- [ ] Confirm the existing n8n instance and its current operating constraints.
-- [ ] Verify NVIDIA API access and identify the suitable model(s), limits and pricing.
-- [ ] Verify Cloudflare Workers AI model availability for secondary tasks and optional image generation.
-- [ ] Identify configured Bright Data products and the exact existing fetch service.
-- [ ] Verify Supabase project availability and access.
-- [ ] Verify Telegram bot availability.
-- [ ] Verify Zernio account, supported personal LinkedIn/X connections and current billing behaviour.
-- [ ] Record a redacted integration inventory; never commit secrets.
-- [ ] Confirm the GitHub repository's intended visibility before adding sensitive operational documentation.
+- [x] Confirm the existing n8n instance and its operating constraints.
+- [x] Verify NVIDIA API access and a working model endpoint.
+- [x] Verify Bright Data Reddit Posts dataset access and sample retrieval.
+- [x] Verify Supabase project availability and access.
+- [x] Verify Telegram bot connectivity.
+- [x] Verify Zernio account lookup for personal LinkedIn/X connections.
+- [ ] Verify Cloudflare Workers AI model availability for optional media.
+- [ ] Confirm X publishing readiness/reconnection and current billing behaviour before first X publish.
+- [ ] Confirm which GitHub repositories are the owner's projects versus external/forked repositories.
 
-**Acceptance:** a verified inventory of existing services, access paths, limits, costs and remaining setup actions. No production workflow or server changes.
+**Acceptance:** verified inventory with remaining setup actions. No production posting.
 
 ## Phase 1 — Foundation
 
-- [ ] Create the minimum Supabase schema and migration.
-- [ ] Connect n8n to Supabase using secure credentials.
-- [ ] Add brand/editorial configuration.
-- [ ] Add basic structured logging and a Telegram connectivity check.
-- [ ] Test persistence, retrieval and access boundaries.
+- [x] Create the minimum Supabase schema and migration.
+- [x] Connect n8n to Supabase using secure credentials.
+- [x] Add brand/editorial configuration.
+- [x] Add Telegram connectivity and control workflow.
+- [x] Test persistence, retrieval and access boundaries.
 
-**Acceptance:** a test record can be safely created, read and updated; credentials are not exposed.
+**Acceptance:** foundation and read-only connectivity checks pass. Phase 1 is complete.
 
-## Phase 2 — Topic discovery
+## Phase 2 — Discovery and opportunity intelligence
 
-- [ ] Connect selected sources through existing configured services.
-- [ ] Collect candidate topics and retain source URLs and retrieval timestamps.
-- [ ] Read selected GitHub repositories for meaningful milestones only.
-- [ ] Filter low-quality, duplicate and stale candidates.
+- [x] Connect Bright Data Reddit Posts dataset and retrieve a 15-post sample.
+- [x] Confirm the sample snapshot is ready and downloadable.
+- [x] Confirm NVIDIA can analyse the compact Reddit sample.
+- [ ] Change discovery output from generic content/article ideas to concise professional **opportunity briefs**.
+- [ ] Add discovery lanes for AI/software tools and public GitHub repositories using existing configured research access.
+- [ ] Preserve source URLs, source type, retrieval time and evidence snippets.
+- [ ] Filter spam, self-promotion, duplicates, stale topics and weak signals.
+- [ ] Distinguish verified facts from community claims and proposed opinions.
+- [ ] Rank by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
 
-**Acceptance:** a small, traceable topic pool with source evidence.
+**Opportunity brief format:** signal; why engineers/builders may care; value type (opinion, tool recommendation, repository discovery, technical observation); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. The proposed viewpoint is not represented as the owner's personal belief.
+
+**Acceptance:** a small, traceable pool of useful briefs—including tool/repository discoveries where supported—not article titles or finished posts. Empty pool is acceptable when nothing meets the quality bar.
 
 ## Phase 3 — Editorial intelligence
 
-- [ ] Define audience, voice, content pillars and promotion boundaries.
-- [ ] Rank candidate topics for usefulness, relevance, freshness, originality and evidence quality.
+- [ ] Apply audience, voice, content categories and promotion boundaries.
+- [ ] Rank opportunities for usefulness, relevance, freshness, originality and evidence quality.
 - [ ] Check recent content history to reduce repetition.
+- [ ] Ensure every recommendation explains its practical value and audience fit.
 - [ ] Allow a no-post decision.
 
-**Acceptance:** the engine can explain why a topic is selected or rejected.
+**Acceptance:** the engine can explain why a brief is selected or rejected.
 
-## Phase 4 — Research and writing
+## Phase 4 — Short social-post creation
 
-- [ ] Research the selected idea using credible sources.
-- [ ] Verify important claims and preserve evidence.
-- [ ] Produce a central idea and distinct LinkedIn/X drafts using NVIDIA as the primary model provider.
+- [ ] Verify important product, repository and factual claims using official sources.
+- [ ] Produce one concise central idea and distinct LinkedIn/X social posts.
+- [ ] Never generate articles, newsletters, essays or long tutorials.
 - [ ] Benchmark available NVIDIA model options for quality, latency and cost.
+- [ ] Keep first-person experience and personal-belief claims out unless owner-grounded/approved.
 
-**Acceptance:** drafts are accurate, useful, platform-appropriate and traceable to sources.
+**Acceptance:** short, accurate, useful posts with source traceability and platform-specific writing.
 
 ## Phase 5 — Optional media
 
@@ -65,7 +74,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 ## Phase 6 — Quality and content memory
 
 - [ ] Check factuality, source quality, freshness, originality and repetition.
-- [ ] Check authenticity: no invented personal experience, metrics or project progress.
+- [ ] Check authenticity: no invented personal experience, beliefs, metrics or project progress.
 - [ ] Check platform formatting, promotion balance and sensitive topics.
 - [ ] Store approved/rejected content history.
 
@@ -73,7 +82,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 ## Phase 7 — Telegram approval
 
-- [ ] Send both drafts, sources and optional media in one concise Telegram package.
+- [ ] Send concise drafts, source links and optional media in one Telegram package.
 - [ ] Support approve/reject/revise for each platform independently.
 - [ ] Support pause/resume and approval expiry.
 - [ ] Authenticate Telegram actions to the intended owner.
