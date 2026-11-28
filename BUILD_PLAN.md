@@ -5,7 +5,9 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 ## Phase 0 — Infrastructure and account verification
 
 - [ ] Confirm the existing n8n instance and its current operating constraints.
-- [ ] Identify configured Claude access, Cloudflare Workers AI models, Bright Data products and the exact existing fetch service.
+- [ ] Verify NVIDIA API access and identify the suitable model(s), limits and pricing.
+- [ ] Verify Cloudflare Workers AI model availability for secondary tasks and optional image generation.
+- [ ] Identify configured Bright Data products and the exact existing fetch service.
 - [ ] Verify Supabase project availability and access.
 - [ ] Verify Telegram bot availability.
 - [ ] Verify Zernio account, supported personal LinkedIn/X connections and current billing behaviour.
@@ -46,8 +48,8 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 - [ ] Research the selected idea using credible sources.
 - [ ] Verify important claims and preserve evidence.
-- [ ] Produce a central idea and distinct LinkedIn/X drafts.
-- [ ] Benchmark the configured model options for quality, latency and cost.
+- [ ] Produce a central idea and distinct LinkedIn/X drafts using NVIDIA as the primary model provider.
+- [ ] Benchmark available NVIDIA model options for quality, latency and cost.
 
 **Acceptance:** drafts are accurate, useful, platform-appropriate and traceable to sources.
 
