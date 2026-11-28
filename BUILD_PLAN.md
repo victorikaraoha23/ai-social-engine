@@ -41,11 +41,13 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Convert Reddit intake into a daily 08:00 Africa/Lagos collection workflow with Supabase snapshot-event logging; workflow remains inactive pending full-pipeline launch.
 - [x] Convert GitHub discovery into a daily 08:20 Africa/Lagos intake workflow with Supabase batch logging; manual execution 782 succeeded and stored 20 candidates.
 - [x] Tighten GitHub relevance filters to exclude obvious finance/trading noise and focus on AI agents, LLMs, MCP, RAG, developer tooling, inference, evaluation and related open-source projects.
+- [x] Broaden GitHub discovery beyond the `ai-agent` topic using a valid five-term boolean text query plus topic-based downstream filtering. Manual test 806 succeeded: 88,191 search matches, 20 returned by GitHub, 15 normalized candidates after relevance and finance/trading filters; all remain unverified until WF-04.
 - [x] Build a dynamic Reddit snapshot processor scheduled for 09:00 Africa/Lagos; it selects the oldest unprocessed snapshot, checks readiness, downloads it, analyses it with NVIDIA and stores the result in Supabase. Manual execution 783 succeeded against the existing 15-post sample and stored three briefs.
 - [x] Build the official GitHub repository verification workflow: it fetches official repository metadata and README content, then uses NVIDIA to assess relevance, license, activity, capabilities and caveats. First end-to-end test execution 785 was still running at the time of this update; do not count it as passed until verified.
 - [x] Improve relevance filtering beyond the broad initial topic search with AI-agent, LLM, MCP, RAG, developer-tooling, inference and evaluation focus. Further tuning remains possible.
 - [ ] Improve the Tavily candidate brief using one carefully budgeted manual run after reviewing the workflow settings; do not run it merely as a connectivity check.
-- [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across sources.
+- [x] Deduplicate official RSS items by canonical article URL against the recent Supabase event ledger; test 801 stored 35 unique recent items and test 802 found zero duplicates.
+- [ ] Deduplicate candidates and filter spam, self-promotion, stale topics and weak signals across all discovery sources.
 - [ ] Rank opportunities by audience value, relevance to software/AI engineers, freshness, originality and evidence quality.
 
 **Opportunity brief format:** signal; why engineers/builders may care; value type (engineering opinion, technical observation, SaaS-building insight, or unverified tool lead); proposed viewpoint or recommendation; counterpoint/caveat; facts requiring verification; source references; confidence. Verified tool/repository recommendations are created only after a separate primary-source verification step. The proposed viewpoint is not represented as the owner's personal belief. Reddit mentions and GitHub search results remain unverified leads until checked against primary sources.
@@ -56,6 +58,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 
 - [x] Apply the senior software/AI engineer audience, concise voice, content categories and promotion/authenticity boundaries in WF-05 `sKehkcJ44HUDzTjy`.
 - [x] Rank individual opportunities by relevance, freshness and originality; select one per run to keep prompts small and avoid discarding other candidates.
+- [x] Extend editorial selection to include official primary-source feed updates alongside Reddit briefs and verified GitHub repositories; undated feed items receive a conservative freshness score.
 - [ ] Check recent approved/rejected content history to reduce repetition.
 - [x] Require every recommendation to explain practical value, audience fit and caveats.
 - [x] Allow an explicit no-post decision.
@@ -68,7 +71,7 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 - [x] Produce one concise central idea and distinct LinkedIn/X social drafts. Test execution 795 succeeded and stored one Cua idea plus two pending platform variants.
 - [x] Block articles, newsletters, essays and long tutorials in the editorial prompt.
 - [ ] Benchmark available NVIDIA model options for quality, latency and cost.
-- [x] Block invented first-person experience, personal beliefs, tool usage, tests, benchmarks, metrics and project progress.
+- [x] Block invented first-person experience, personal beliefs, tool usage, tests, benchmarks, metrics and project progress; strengthen the prompt to prohibit fabricated claims such as 'I've been looking at' or 'I haven't tested it myself'.
 - [x] Use the NVIDIA Chat Completions API with `chat_template_kwargs.enable_thinking=false` for concise structured drafting; the LangChain wrapper previously exhausted its token budget on hidden reasoning.
 
 **Acceptance:** short, accurate, useful posts with source traceability and platform-specific writing.
@@ -137,6 +140,11 @@ Implementation proceeds in small, testable phases. Do not start the next phase u
 ## Current build notes — 2026-11-28
 
 - Editorial direction: short, opinion-led LinkedIn/X posts from a senior software/AI engineering perspective, plus useful verified AI software/repository recommendations. No articles, newsletters or essays.
+- WF-09 Official Feed Discovery `RfmjU0SJFSFOLnCx` is built with five primary-source feeds: NVIDIA Developer, Hugging Face, GitHub Blog, Cloudflare and Google Developers. First test 801 saved 35 unique recent updates; repeat test 802 saved an empty delta with 35 URLs recognized as already seen. Daily schedule 08:40 Africa/Lagos; workflow remains inactive.
+- WF-05 `sKehkcJ44HUDzTjy` now accepts `official_feed_discovery_completed` evidence events as well as Reddit and verified GitHub evidence. The new RSS event is available to editorial selection, but the latest successful editorial test 808 selected an already-verified DocKit repository instead of an RSS item because it ranked higher.
+- GitHub discovery WF-02 `L886Sx6QfTuF3g10` now searches broader AI/agent/LLM/MCP/RAG terms, then applies existing topic relevance and finance/trading exclusions. Test 806 succeeded with 15 normalized candidates; official verification remains required before recommendation.
+- WF-05 test 807 exposed invalid quoting in the NVIDIA request expression; this was corrected and test 808 passed. It produced a DocKit draft. The pending LinkedIn/X copy was tightened to remove unsupported first-person phrasing; the editorial prompt now explicitly prohibits invented claims about browsing, trying, using or testing tools. Both variants remain pending approval.
+- No post has been published. WF-05 and WF-09 remain inactive, WF-08 remains inactive, X remains held for funding, and the Telegram owner-side `/pending` test is still outstanding.
 - WF-04 GitHub verification completed two batches. Cua, DocKit and Pi Agent Desktop are verified/recommended candidates; finance/trading was rejected. Hermes remains retry-required because NVIDIA returned an empty structured response.
 - WF-05 editorial execution 795 successfully stored a Cua idea and separate LinkedIn/X drafts in Supabase. Both variants are pending owner approval; no post has been published.
 - WF-06 Cloudflare FLUX.1 Schnell image generation and Zernio media upload passed smoke test 784. WF-05 now calls WF-06 only when its editorial image decision is true; the tested Cua draft did not need an image.
