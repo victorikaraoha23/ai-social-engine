@@ -11,6 +11,7 @@ It discovers useful technology topics, researches and verifies them, creates pla
 - One central idea can produce distinct LinkedIn and X versions.
 - Approval is required before publishing in the initial release.
 - Publishing and failure tracking are independent per platform.
+- NVIDIA is the primary AI provider; Claude is not part of this project.
 - No fabricated personal experiences, project progress, statistics, or product claims.
 - Keep the system small: existing n8n, Supabase, configured AI/research services, Telegram, and Zernio.
 
